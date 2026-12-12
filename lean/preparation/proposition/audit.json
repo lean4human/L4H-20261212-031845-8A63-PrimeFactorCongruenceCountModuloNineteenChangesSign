@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One has empty prime factorization, so its factor count is zero and the difference of one fails the divisibility test.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The filter selects the integers whose difference from their total prime factor count is divisible by nineteen.",
+      "definitions": "The paper’s uppercase omega counts prime factors with multiplicity. ArithmeticFunction.cardFactors has that meaning on positive natural numbers.",
+      "dependencies": "This clause uses the Mathlib arithmetic function for the total prime factor count and integer casts before subtraction.",
+      "hypotheses": "The interval starts at one, so every argument of the prime factor count is positive.",
+      "nonvacuity": "Prime powers are eligible inputs and their repeated prime factors enter the count each time.",
+      "quantifiers": "The definition applies pointwise to the positive integers enumerated by the finite interval.",
+      "scope_and_credit": "Sun defines uppercase omega in the abstract and uses it for the separately posed modulus nineteen question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eligible integer endpoint is counted. At a fractional cutoff the floor bounds the integers, while the centering term uses the original real cutoff.",
+      "clause": "real-cutoff-and-discrepancy",
+      "conclusion": "The expression computes the centered modulus nineteen count appearing in Remark One dot Seven.",
+      "definitions": "The closed natural interval ends at the floor of the cutoff. The filtered cardinality is cast to a real number before subtracting the real cutoff divided by nineteen.",
+      "dependencies": "Mathlib supplies the natural floor, closed finite intervals, integer divisibility, and the real cast of the cardinality.",
+      "hypotheses": "The witnesses exceed a threshold of at least one, so each lies in the real cutoff domain of the bilingual statement.",
+      "nonvacuity": "The counting interval is finite at every admissible cutoff. The centered count remains defined when the filter returns no elements.",
+      "quantifiers": "The discrepancy is a function of a real cutoff and is evaluated at each real witness in the conclusion.",
+      "scope_and_credit": "The centered congruence count is Sun’s. His citation to Selberg concerns the separate sum without a congruence filter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A threshold of one is allowed. Each witness is strictly beyond the threshold, and a discrepancy of zero supplies neither sign.",
+      "clause": "strict-signs-beyond-every-threshold",
+      "conclusion": "The first discrepancy is strictly positive and the second is strictly negative. Applying the assertion repeatedly permits successively larger cutoffs of alternating signs.",
+      "definitions": "Both witnesses use the same discrepancy, the congruence count less the respective cutoff divided by nineteen.",
+      "dependencies": "The clause uses the local discrepancy and ordinary real order. The statement assumes no analytic estimate.",
+      "hypotheses": "The threshold is at least one. Each witness automatically satisfies the real cutoff domain because it lies above the threshold.",
+      "nonvacuity": "The thresholds are unbounded and both signs must occur beyond each threshold. Any finite verified range leaves the larger thresholds unresolved.",
+      "quantifiers": "Every real threshold of at least one has two separately quantified witnesses, both real and strictly greater than that threshold.",
+      "scope_and_credit": "Sun uses the word Perhaps in his original question. The target records its affirmative claim for modulus nineteen.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3f0c774d99362adcf8b4c1ef87c037d4d264b51c5a5c9795d6e5d4e69f93eac",
+  "repository": "lean4human/L4H-20261212-031845-8A63-PrimeFactorCongruenceCountModuloNineteenChangesSign",
+  "reviewer_operation": "site-review--ZF8zggY_67gJMWpHrCDAiO2F7tdeEmvBcxp_DpgByw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The discrepancy and strict sign clauses cover both sentences of Sun’s Remark One dot Seven. The count uses the abstract’s multiplicity convention, the positive integer domain and the inclusive upper bound. The real cutoff divided by nineteen is the center. The two independent strict signs must occur beyond every threshold, which is equivalent to an unbounded alternating sequence of cutoffs. The eventual bounds for the other moduli in Conjecture One dot Two are separate questions.",
+  "source_digest": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68",
+  "target_id": "proposition"
+}
