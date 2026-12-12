@@ -31,11 +31,11 @@
         "locator": "Manuscript page eight, Remark One dot Seven, the two sentences on modulus nineteen.\n原稿第八页，备注一点七，关于模数十九的两句。",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun posed the tentative sign change question. His Lemma Two dot One credits Atle Selberg for the unweighted prime factor power asymptotic.\n孙智伟试探性地提出变号问题。他在引理二点一中将无同余权重的素因子幂和渐近式归功于阿特勒·塞尔伯格。",
-        "revision": "76982be3a0cefe588708806a348b48a02029f70a",
-        "sha256": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68"
+        "revision": "d28b1d7e3372f1a9fa30eb50d0db79f95c8b0bf9",
+        "sha256": "3c0650b72a0d94a70553f700befcf1d1f89b95ac4b265fe68acd3040b3df592c"
       },
       "state": "preparing",
-      "target_digest": "b42ef372e36c1302a444128d923f2b19144be0d4f29a7dde33daacfdad382256"
+      "target_digest": "890ba46719a754fb87e84f96e6ccd46cbce9e6fb5cf5f3ab471d5317be566b18"
     }
   }
 }
