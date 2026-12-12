@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(19 : ℤ) ∣ (n : ℤ) - (ArithmeticFunction.cardFactors n : ℤ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real cutoff $x\\ge 1$, define\n$$\nD(x)=\\#\\{n\\in\\mathbb{Z}_{>0} : n\\le x,\\ 19\\mid(n-\\Omega(n))\\}-\\frac{x}{19}.\n$$",
+      "id": "real-cutoff-and-discrepancy",
+      "lean_fragment": "let discrepancy : ℝ → ℝ := fun x =>\n    let count := ((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun n =>\n      (19 : ℤ) ∣ (n : ℤ) - (ArithmeticFunction.cardFactors n : ℤ)).card\n    (count : ℝ) - x / 19",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $D(x)$ change sign infinitely often as $x\\to+\\infty$? More precisely, is it true that for every real $X\\ge 1$ there exist real $u>X$ and $v>X$ such that $D(u)>0$ and $D(v)<0$?",
+      "id": "strict-signs-beyond-every-threshold",
+      "lean_fragment": "∀ X : ℝ, 1 ≤ X →\n    (∃ u : ℝ, X < u ∧ 0 < discrepancy u) ∧\n    (∃ v : ℝ, X < v ∧ discrepancy v < 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76982be3a0cefe588708806a348b48a02029f70a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement requires two real cutoffs beyond every real threshold of at least one. At the first cutoff the count is strictly above the cutoff divided by nineteen. At the second it is strictly below this baseline.",
+      "credit": "Zhi-Wei Sun posed the question in Remark One dot Seven of the thirteenth arXiv version. In Lemma Two dot One, he credits Atle Selberg for the asymptotic estimate for the sum of powers with the total prime factor count as exponent.",
+      "motivation": "Sun singles out modulus nineteen after listing the fixed moduli for which he predicts an eventual one-sided bias. He asks whether the congruence count repeatedly crosses its uniform baseline at arbitrarily large cutoffs.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x\\ge 1$, define\n$$\nD(x)=\\#\\{n\\in\\mathbb{Z}_{>0} : n\\le x,\\ 19\\mid(n-\\Omega(n))\\}-\\frac{x}{19}.\n$$\nDoes $D(x)$ change sign infinitely often as $x\\to+\\infty$? More precisely, is it true that for every real $X\\ge 1$ there exist real $u>X$ and $v>X$ such that $D(u)>0$ and $D(v)<0$?",
+      "title": "Sign changes in Sun’s prime factor congruence count modulo 19"
+    },
+    "zh": {
+      "contribution": "形式陈述要求对每个至少为一的实数阈值找到两个更大的实数截点。第一个截点的计数严格大于该截点除以十九，第二个截点的计数严格小于相应的基准。",
+      "credit": "孙智伟在论文第十三版的备注一点七中试探性地提出此问。他在引理二点一中将以素因子总数为指数的幂和渐近估计归功于阿特勒·塞尔伯格。",
+      "motivation": "孙智伟在列出若干最终偏向同一侧的固定模数后，单独提出模十九的情形。他询问同余计数是否会在任意大的截点反复跨越均匀分布的基准。",
+      "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，并约定 $\\Omega(1)=0$。对实数截点 $x\\ge 1$，定义\n$$\nD(x)=\\#\\{n\\in\\mathbb{Z}_{>0} : n\\le x,\\ 19\\mid(n-\\Omega(n))\\}-\\frac{x}{19}.\n$$\n当 $x\\to+\\infty$ 时，$D(x)$ 是否无限多次变号？确切地说，是否对每个实数 $X\\ge 1$，都存在实数 $u>X$ 和 $v>X$，使得 $D(u)>0$ 且 $D(v)<0$？",
+      "title": "孙智伟模十九素因子同余计数的偏差变号"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031845-8A63-PrimeFactorCongruenceCountModuloNineteenChangesSign",
+  "review_scope": {
+    "boundary_cases": "The threshold may equal one. An integer cutoff is eligible for inclusion when it satisfies the divisibility test. At a fractional cutoff the count uses its floor and the centering uses the original cutoff.",
+    "correspondence": {
+      "conclusion": "Every allowed threshold admits a strictly larger cutoff with strictly positive discrepancy and a strictly larger cutoff with strictly negative discrepancy.",
+      "correspondence": "The closed natural interval ending at the floor enforces the inclusive real upper bound. The integer divisibility test recovers the congruence. The two existential clauses require the two strict signs.",
+      "definitions": "Count the positive integers up to the real cutoff whose difference from their total prime factor count is divisible by nineteen. Subtract the original real cutoff divided by nineteen.",
+      "hypotheses": "The threshold and witnesses are real. The threshold is at least one, and the counted arguments are positive integers at most the respective cutoff.",
+      "reviewer": "site-review--ZF8zggY_67gJMWpHrCDAiO2F7tdeEmvBcxp_DpgByw",
+      "scope": "The target expresses the affirmative alternative of Sun’s Remark One dot Seven, with the modulus fixed at nineteen. The other fixed moduli appear in the neighboring conjecture.",
+      "source_statement": "In the two sentences of Remark One dot Seven, Sun asks whether the modulus nineteen congruence count minus its uniform baseline changes sign infinitely often."
+    },
+    "dependencies": "The target uses Mathlib prime factor counts, natural floors, finite intervals and cardinality, integer divisibility, and real arithmetic and order.",
+    "domains": "The count ranges over positive natural numbers. The congruence is tested in the integers, and all cutoffs, thresholds and discrepancies are real.",
+    "nonvacuity": "Real thresholds at least one extend arbitrarily high. Each allowed threshold requires actual witnesses above it, which also puts both cutoffs in the domain of the count.",
+    "preparer": "site-publication-76982be3a0cefe588708806a348b48a02029f70a",
+    "reviewer": "site-review--ZF8zggY_67gJMWpHrCDAiO2F7tdeEmvBcxp_DpgByw",
+    "source_sha256": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68",
+    "target_digest": "b42ef372e36c1302a444128d923f2b19144be0d4f29a7dde33daacfdad382256"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Manuscript page eight, Remark One dot Seven, the two sentences on modulus nineteen.\n原稿第八页，备注一点七，关于模数十九的两句。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the tentative sign change question. His Lemma Two dot One credits Atle Selberg for the unweighted prime factor power asymptotic.\n孙智伟试探性地提出变号问题。他在引理二点一中将无同余权重的素因子幂和渐近式归功于阿特勒·塞尔伯格。",
+    "revision": "76982be3a0cefe588708806a348b48a02029f70a",
+    "sha256": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68"
+  },
+  "source_digest": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68",
+  "sources": {
+    "README.md": {
+      "sha256": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let discrepancy : ℝ → ℝ := fun x =>\n    let count := ((Finset.Icc (1 : ℕ) ⌊x⌋₊).filter fun n =>\n      (19 : ℤ) ∣ (n : ℤ) - (ArithmeticFunction.cardFactors n : ℤ)).card\n    (count : ℝ) - x / 19\n  ∀ X : ℝ, 1 ≤ X →\n    (∃ u : ℝ, X < u ∧ 0 < discrepancy u) ∧\n    (∃ v : ℝ, X < v ∧ discrepancy v < 0)\n",
+    "state": "preparing",
+    "target_digest": "b42ef372e36c1302a444128d923f2b19144be0d4f29a7dde33daacfdad382256"
+  },
+  "target_id": "proposition"
+}
