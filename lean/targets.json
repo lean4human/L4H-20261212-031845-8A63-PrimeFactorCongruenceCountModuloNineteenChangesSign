@@ -24,6 +24,30 @@
           "value": "本题问与自身素因子总数模十九同余的正整数，其计数是否能在任意大的截点上分别严格超过和严格低于预期计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold may equal one. An integer cutoff is eligible for inclusion when it satisfies the divisibility test. At a fractional cutoff the count uses its floor and the centering uses the original cutoff.",
+        "correspondence": {
+          "conclusion": "Every allowed threshold admits a strictly larger cutoff with strictly positive discrepancy and a strictly larger cutoff with strictly negative discrepancy.",
+          "correspondence": "The closed natural interval ending at the floor enforces the inclusive upper bound. The filter takes natural inputs, embeds both values into the integers and tests their difference for divisibility by nineteen. The two existential clauses require the two strict signs.",
+          "definitions": "Count the positive integers up to the real cutoff whose difference from their total prime factor count is divisible by nineteen. Subtract the original real cutoff divided by nineteen.",
+          "hypotheses": "The threshold and witnesses are real. The threshold is at least one, and the counted arguments are positive integers at most the respective cutoff.",
+          "reviewer": "site-review-__surTQFEpicPNFTWrKDY9lxXQbp4ncQ1vHPdT5NBsk",
+          "scope": "The target expresses the affirmative alternative of Sun’s Remark One dot Seven, with the modulus fixed at nineteen. The other fixed moduli appear in the neighboring conjecture.",
+          "source_statement": "In the two sentences of Remark One dot Seven, Sun asks whether the modulus nineteen congruence count minus its uniform baseline changes sign infinitely often."
+        },
+        "dependencies": "The target uses Mathlib prime factor counts, natural floors, finite intervals and cardinality, integer divisibility, and real arithmetic and order.",
+        "domains": "The count ranges over positive natural numbers. The congruence is tested in the integers, and all cutoffs, thresholds and discrepancies are real.",
+        "evidence": {
+          "audit_sha256": "8fcd799bd919aa7e3c6b92a15d0ab950bb36f17abc294cc5fba970be667b572b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "5b953458206a7f5bb8d51afd8d30943b728ed6a3b9c276142865e916599e4ad3"
+        },
+        "nonvacuity": "Real thresholds at least one extend arbitrarily high. Each allowed threshold requires actual witnesses above it, which also puts both cutoffs in the domain of the count.",
+        "preparer": "site-publication-d28b1d7e3372f1a9fa30eb50d0db79f95c8b0bf9",
+        "reviewer": "site-review-__surTQFEpicPNFTWrKDY9lxXQbp4ncQ1vHPdT5NBsk",
+        "source_sha256": "3c0650b72a0d94a70553f700befcf1d1f89b95ac4b265fe68acd3040b3df592c",
+        "target_digest": "890ba46719a754fb87e84f96e6ccd46cbce9e6fb5cf5f3ab471d5317be566b18"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "d28b1d7e3372f1a9fa30eb50d0db79f95c8b0bf9",
         "sha256": "3c0650b72a0d94a70553f700befcf1d1f89b95ac4b265fe68acd3040b3df592c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "890ba46719a754fb87e84f96e6ccd46cbce9e6fb5cf5f3ab471d5317be566b18"
     }
   }
