@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031845-8A63-PrimeFactorCongruenceCountModuloNineteenChangesSign",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\Omega(n)$ count its prime factors with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x\\ge 1$, define\n$$\nD(x)=\\#\\{n\\in\\mathbb{Z}_{>0} : n\\le x,\\ 19\\mid(n-\\Omega(n))\\}-\\frac{x}{19}.\n$$\nDoes $D(x)$ change sign infinitely often as $x\\to+\\infty$? More precisely, is it true that for every real $X\\ge 1$ there exist real $u>X$ and $v>X$ such that $D(u)>0$ and $D(v)<0$?",
+          "title": "Sign changes in Sun’s prime factor congruence count modulo 19",
+          "value": "The question asks whether the count of positive integers congruent to their total number of prime factors modulo nineteen lies strictly above and strictly below its expected count at arbitrarily large cutoffs."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，令 $\\Omega(n)$ 表示按重数计的素因子个数，并约定 $\\Omega(1)=0$。对实数截点 $x\\ge 1$，定义\n$$\nD(x)=\\#\\{n\\in\\mathbb{Z}_{>0} : n\\le x,\\ 19\\mid(n-\\Omega(n))\\}-\\frac{x}{19}.\n$$\n当 $x\\to+\\infty$ 时，$D(x)$ 是否无限多次变号？确切地说，是否对每个实数 $X\\ge 1$，都存在实数 $u>X$ 和 $v>X$，使得 $D(u)>0$ 且 $D(v)<0$？",
+          "title": "孙智伟模十九素因子同余计数的偏差变号",
+          "value": "本题问与自身素因子总数模十九同余的正整数，其计数是否能在任意大的截点上分别严格超过和严格低于预期计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Manuscript page eight, Remark One dot Seven, the two sentences on modulus nineteen.\n原稿第八页，备注一点七，关于模数十九的两句。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed the tentative sign change question. His Lemma Two dot One credits Atle Selberg for the unweighted prime factor power asymptotic.\n孙智伟试探性地提出变号问题。他在引理二点一中将无同余权重的素因子幂和渐近式归功于阿特勒·塞尔伯格。",
+        "revision": "76982be3a0cefe588708806a348b48a02029f70a",
+        "sha256": "db078128efaa83fb0b0ca417c1cdcdb8c1d7bdfdbda15b68d9fe0aaa2c481f68"
+      },
+      "state": "preparing",
+      "target_digest": "b42ef372e36c1302a444128d923f2b19144be0d4f29a7dde33daacfdad382256"
+    }
+  }
 }
